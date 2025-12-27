@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Results for {{ topic }}{% endblock %}
+
+{% block content %}
+<h2>Results for "{{ topic }}"</h2>
+<div class="mb-4">
+    <div class="card">
+        <div class="card-body">
+            <h3 class="card-title">Drawing Instructions</h3>
+            <p class="card-text">{{ instruction }}</p>
+        </div>
+    </div>
+</div>
+<div class="mb-4">
+    <h3>Articles</h3>
+    <div class="row">
+        {% for article in articles %}
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ article.title }}</h5>
+                        <p class="card-text">Age: {{ article.age }} years, Length: {{ article.length }}</p>
+                        <a href="{{ article.url }}" target="_blank" class="btn btn-secondary">Read Article</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+<div class="mb-4">
+    <h3>Videos</h3>
+    <div class="row">
+        {% for video in videos %}
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ video.title }}</h5>
+                        <p class="card-text">Age: {{ video.age }} years, Length: {{ video.length }}</p>
+                        <a href="{{ video.url }}" target="_blank" class="btn btn-primary">Watch Video</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+<a href="{{ url_for('main.search') }}" class="btn btn-secondary">Search Again</a>
+{% endblock %}

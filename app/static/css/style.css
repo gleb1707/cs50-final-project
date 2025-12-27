@@ -1,0 +1,136 @@
+/* Custom styles for Art Learning Platform */
+
+body {
+    font-family: 'Playfair Display', serif;
+    background-color: #f8f9fa;
+}
+
+.page-background {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    padding-top: 56px; /* For navbar */
+}
+
+.navbar {
+    background-color: rgba(0, 0, 0, 0.7) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.navbar-brand, .nav-link {
+    color: #fff !important;
+    font-weight: 700;
+}
+
+.btn {
+    border-radius: 25px;
+    padding: 10px 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+    border: none;
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(255, 107, 107, 0.4);
+    background: linear-gradient(45deg, #ff5252, #45b7aa);
+}
+
+.btn-secondary {
+    background: linear-gradient(45deg, #a8e6cf, #ffd3a5);
+    border: none;
+    color: #333;
+}
+
+.btn-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(168, 230, 207, 0.4);
+    background: linear-gradient(45deg, #8dd8b8, #ffbf7a);
+}
+
+.card {
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.95);
+}
+
+.jumbotron {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 2rem;
+    margin: 2rem 0;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.form-control {
+    border-radius: 25px;
+    border: 2px solid #ddd;
+    padding: 10px 20px;
+    transition: border-color 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: #ff6b6b;
+    box-shadow: 0 0 0 0.2rem rgba(255, 107, 107, 0.25);
+}
+
+.alert {
+    border-radius: 10px;
+}
+
+/* Floating Quotes */
+.floating-quote {
+    position: absolute;
+    background: none;
+    border: none;
+    border-radius: 0;
+    padding: 5px;
+    box-shadow: none;
+    font-size: 12px;
+    font-style: italic;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    max-width: 200px;
+    z-index: 1;
+    animation: float 8s ease-in-out infinite;
+}
+
+.floating-quote:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.floating-quote.frozen {
+    animation: none;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 8px;
+    padding: 8px 12px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    color: #333;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Search{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body">
+                <h2 class="card-title">Search for Art Topics</h2>
+                <form method="POST">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                    <div class="form-group">
+                        <label for="topic">Art Topic</label>
+                        <input type="text" class="form-control" id="topic" name="topic" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="age">Max Age of Content (years)</label>
+                        <input type="number" class="form-control" id="age" name="age">
+                    </div>
+                    <div class="form-group">
+                        <label for="length">Length</label>
+                        <select class="form-control" id="length" name="length">
+                            <option value="">Any</option>
+                            <option value="5 min">5 min</option>
+                            <option value="10 min">10 min</option>
+                            <option value="15 min">15 min</option>
+                            <option value="20 min">20 min</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Search</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

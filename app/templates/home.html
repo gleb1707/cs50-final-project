@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="jumbotron">
+    <h1 class="display-4">Welcome to Inkwell Inspirations</h1>
+    <p class="lead">Unleash your creativity with personalized art tutorials, insightful articles, and inspiring videos.</p>
+    {% if not current_user.is_authenticated %}
+        <a class="btn btn-primary btn-lg" href="{{ url_for('main.register') }}">Start Your Journey</a>
+    {% else %}
+        <a class="btn btn-primary btn-lg" href="{{ url_for('main.search') }}">Explore Art</a>
+    {% endif %}
+</div>
+
+<div id="quotes-container"></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const quotes = [
+        "Art is not what you see, but what you make others see. – Edgar Degas",
+        "Creativity takes courage. – Henri Matisse",
+        "Every artist was first an amateur. – Ralph Waldo Emerson",
+        "The purpose of art is washing the dust of daily life off our souls. – Pablo Picasso",
+        "Drawing is the honesty of the art. – Salvador Dali",
+        "Art enables us to find ourselves and lose ourselves at the same time. – Thomas Merton",
+        "The best way to predict the future is to create it. – Peter Drucker",
+        "Imagination is the beginning of creation. – George Bernard Shaw",
+        "Color is a power which directly influences the soul. – Wassily Kandinsky",
+        "Every child is an artist. The problem is how to remain an artist once we grow up. – Pablo Picasso",
+        "Art is the lie that enables us to realize the truth. – Pablo Picasso",
+        "The artist is nothing without the gift, but the gift is nothing without work. – Émile Zola",
+        "To be an artist is to believe in life. – Henry Moore",
+        "Art washes away from the soul the dust of everyday life. – Pablo Picasso",
+        "Creativity is intelligence having fun. – Albert Einstein",
+        "The world always seems brighter when you've just made something that wasn't there before. – Neil Gaiman",
+        "Art is the most intense mode of individualism that the world has known. – Oscar Wilde",
+        "Painting is poetry that is seen rather than felt. – Leonardo da Vinci",
+        "The position of the artist is humble. He is essentially a channel. – Piet Mondrian",
+        "Art is not a thing; it is a way. – Elbert Hubbard",
+        "The essence of all beautiful art is gratitude. – Friedrich Nietzsche",
+        "An artist cannot fail; it is a success to be one. – Charles Horton Cooley",
+        "Art is the stored honey of the human soul. – Theodore Dreiser",
+        "The artist is the confidant of nature. – Auguste Rodin",
+        "Art is the only way to run away without leaving home. – Twyla Tharp",
+        "Creativity is allowing yourself to make mistakes. Art is knowing which ones to keep. – Scott Adams",
+        "The arts are not a way to make a living. They are a very human way of making life more bearable. – Kurt Vonnegut",
+        "Art is the most beautiful of all lies. – Claude Debussy",
+        "The role of the artist is to ask questions, not answer them. – Anton Chekhov",
+        "Art is the signature of civilizations. – Beverly Sills"
+    ];
+
+    const container = document.getElementById('quotes-container');
+
+    quotes.forEach((quote, index) => {
+        const quoteDiv = document.createElement('div');
+        quoteDiv.className = 'floating-quote';
+        quoteDiv.textContent = quote;
+        const left = Math.random() * 80 + 10;  // 10% to 90%
+        const top = Math.random() * 40 + 50;   // 50% to 90%
+        quoteDiv.style.left = left + '%';
+        quoteDiv.style.top = top + '%';
+        quoteDiv.style.animationDelay = (index * 0.5) + 's';  // Staggered delay
+        
+        let x = left;
+        let y = top;
+        let dx = (Math.random() - 0.5) * 0.1;  // Speed
+        let dy = (Math.random() - 0.5) * 0.1;
+        let animationId;
+        let isFrozen = false;
+        
+        function animate() {
+            if (!isFrozen) {
+                x += dx;
+                y += dy;
+                
+                if (x <= 10 || x >= 90) dx = -dx;
+                if (y <= 50 || y >= 90) dy = -dy;
+                
+                x = Math.max(10, Math.min(90, x));
+                y = Math.max(50, Math.min(90, y));
+                
+                quoteDiv.style.left = x + '%';
+                quoteDiv.style.top = y + '%';
+                
+                animationId = requestAnimationFrame(animate);
+            }
+        }
+        
+        quoteDiv.addEventListener('click', function() {
+            isFrozen = !isFrozen;
+            if (isFrozen) {
+                quoteDiv.classList.add('frozen');
+                cancelAnimationFrame(animationId);
+            } else {
+                quoteDiv.classList.remove('frozen');
+                animate();
+            }
+        });
+        
+        container.appendChild(quoteDiv);
+        animate();
+    });
+});
+</script>
+{% endblock %}
